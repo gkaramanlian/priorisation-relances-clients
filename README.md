@@ -1,33 +1,95 @@
-<!--
-  MODÈLE DE README — Pipeline Data, séquence 1, chapitre 5
-  Les blocs comme celui-ci sont des consignes : GitHub ne les affiche pas.
-  Remplace chaque [crochet] par ton texte, puis supprime les crochets.
-  Repères Markdown : une ligne qui commence par # est un titre ; une ligne qui commence par - est une puce.
--->
+# Ignévia Solutions — Priorisation des relances clients
 
-# [Titre de ton projet]
-
-<!-- Une phrase qui dit ce que fait ton projet. Exemple : « Prévoir la production de 6 boulangeries selon la météo pour réduire les invendus. » -->
-[Ton projet en une phrase.]
+Automatisation de la collecte, de la consolidation et de l'analyse
+des données de recouvrement afin d'optimiser la priorisation des
+relances clients en fonction des ressources disponibles.
 
 ## 1. Le problème
 
-<!-- Reprends ta fiche projet : le contexte en 2 ou 3 phrases, la question centrale, l'utilisateur. -->
-- **Contexte** : [la situation et le problème constaté]
-- **Question centrale** : [Comment … pour … ?]
-- **Utilisateur** : [qui prend une décision grâce au projet]
+### Contexte
+
+Ignévia Solutions est une entreprise fictive spécialisée dans la
+prévention et la maintenance des équipements de sécurité incendie
+auprès d'entreprises privées et d'organismes publics.
+
+Son activité repose principalement sur des contrats de maintenance
+récurrents, majoritairement facturés annuellement en début de période.
+
+Au 1er décembre 2026, son portefeuille présente les caractéristiques
+suivantes :
+
+| Indicateur | Valeur |
+|---|---:|
+| Comptes clients | 12 000 |
+| Pièces comptables ouvertes | 12 784 |
+| Encours net | 16,18 M€ |
+| Échu net | 5,56 M€ |
+| Chargés de recouvrement | 4 |
+
+Chaque mois, le responsable du recouvrement consolide manuellement
+plusieurs extractions issues de différents systèmes d'information
+afin d'analyser son portefeuille et de répartir les actions de
+relance entre ses collaborateurs.
+
+### Problématique
+
+**Comment automatiser la consolidation et la qualification des
+encours clients pour permettre au responsable du recouvrement de
+prioriser les relances et d'adapter sa stratégie aux ressources
+disponibles ?**
+
+### Utilisateurs
+
+- **Responsable du recouvrement** : pilotage de la performance,
+  simulation des stratégies et répartition de la charge de travail.
+- **Chargés de recouvrement** : identification des comptes prioritaires
+  et des actions à engager.
+
+### Indicateurs clés
+
+- Taux de couverture de l'échu relançable.
+- Taux de couverture des créances de plus de 90 jours.
+- Taux de couverture de l'échu des clients à risque élevé.
 
 ## 2. Les données
 
-<!-- Une ligne par source envisagée, comme dans ta fiche projet. -->
-| Source | Type | Ce qu'elle apporte |
-| --- | --- | --- |
-| [Nom de la source et qui la publie] | [CSV, Excel, site web, API, base de données] | [Les données utiles au projet] |
-| [Nom de la source et qui la publie] | [Type] | [Les données utiles au projet] |
+| Source | Format | Utilisation |
+|---|---|---|
+| Balance âgée | Excel | Encours, échéances et pièces comptables |
+| Portefeuilles clients | Excel | Qualification commerciale et contractuelle |
+| Suivi des litiges | Excel | Identification des créances contestées |
+| Référentiel du secteur public | Excel | Identification des clients publics |
+| Informations financières | Excel | Identification des risques juridiques |
+| Credit Score | CSV | Évaluation du risque de solvabilité |
+| Historique des paiements | CSV | Analyse du comportement de paiement sur 36 mois |
+| API Jours fériés | JSON | Calcul des jours ouvrés et de la capacité de traitement |
+
+Source publique : [API Jours fériés du gouvernement français](https://calendrier.api.gouv.fr/jours-feries/metropole.json).
+
+### Confidentialité
+
+Le projet s'appuie sur une problématique métier réelle et sur des
+structures de données issues d'extractions professionnelles.
+
+Pour des raisons de confidentialité, l'entreprise, son secteur
+d'activité et les données individuelles ont été remplacés par des
+éléments fictifs en amont du projet.
+
+### Technologies prévues
+
+| Technologie | Utilisation |
+|---|---|
+| Python | Automatisation des traitements |
+| Pandas / NumPy | Nettoyage, transformation et agrégation |
+| Matplotlib / Seaborn | Analyse exploratoire et visualisation |
+| MySQL | Stockage et interrogation des données |
+| FastAPI | Mise à disposition des données par API REST |
+| Power BI / DAX | Pilotage et simulation des stratégies |
+| Excel | Restitution opérationnelle |
+| Git / GitHub | Gestion des versions et documentation |
 
 ## 3. L'organisation du dépôt
 
-<!-- Laisse cette liste telle quelle : elle décrit les dossiers créés au chapitre 3. -->
 - `data/raw/` : les données brutes, telles que reçues, jamais modifiées
 - `data/processed/` : les données nettoyées, prêtes pour l'analyse
 - `notebooks/` : les notebooks Jupyter d'exploration et d'analyse
@@ -37,16 +99,50 @@
 - `dashboard/` : le rapport Power BI et ses captures d'écran
 - `docs/` : la fiche projet et les documents du projet
 
+Les fichiers de données brutes et transformées sont exclus du
+versionnement par le fichier `.gitignore`.
+
+### Documentation
+
+- [Fiche de cadrage du projet](docs/fiche-projet.md)
+
 ## 4. L'avancement
 
-<!-- Les étapes de ton projet. La première est faite. Tu cocheras les suivantes une fois le module terminé, quand tu appliqueras chaque méthode à ton projet : remplace alors [ ] par [x]. -->
-- [ ] Sujet choisi, dossiers créés, dépôt publié
-- [ ] Collecte des données
-- [ ] Requêtes SQL
-- [ ] Nettoyage et dataset final
-- [ ] Stockage en base
-- [ ] API
-- [ ] Analyse et tableau de bord
+- [x] Choix du sujet et définition du besoin métier
+- [x] Création de l'arborescence et publication du dépôt GitHub
+- [x] Rédaction de la fiche de cadrage
+- [x] Rédaction du README initial
+- [ ] Collecte automatisée des fichiers sources
+- [ ] Collecte des données par API
+- [ ] Extraction des données par SQL
+- [ ] Exploration et diagnostic de qualité des données
+- [ ] Nettoyage et transformation
+- [ ] Agrégation et consolidation des données
+- [ ] Modélisation et création de la base MySQL
+- [ ] Analyse descriptive du portefeuille
+- [ ] Construction du modèle de priorisation
+- [ ] Développement de l'API REST
+- [ ] Génération de la balance enrichie
+- [ ] Création du tableau de bord Power BI
+- [ ] Documentation technique et fonctionnelle
+- [ ] Rapport professionnel et soutenance
+
+## 5. Utilisation de l'intelligence artificielle
+
+L'intelligence artificielle générative est utilisée comme outil
+d'assistance au cadrage, au développement et à la documentation
+du projet.
+
+Les propositions sont analysées, vérifiées et adaptées en fonction
+des besoins métier et des contraintes techniques du projet.
+
+Les principales utilisations, les propositions retenues et les
+choix écartés sont documentés dans le journal d'utilisation de l'IA.
+
+- [Consulter le journal IA](docs/journal_ia.md)
 
 ---
-[Ton prénom et ton nom] · Formation Data Analyst & IA · DataSuits
+
+**Garbis Karamanlian**  
+Formation Data Analyst & IA — DataSuits  
+Certification RNCP37827BC01 — Développeur en intelligence artificielle
