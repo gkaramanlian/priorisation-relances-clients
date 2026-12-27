@@ -16,3 +16,9 @@ __pycache__/
 !/data/raw/.gitkeep
 /data/processed/*
 !/data/processed/.gitkeep
+
+# Fichiers temporaires Excel
+~$*
+
+# Variantes des fichiers de configuration sensibles
+.env.*
