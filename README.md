@@ -112,7 +112,7 @@ versionnement par le fichier `.gitignore`.
 - [x] Création de l'arborescence et publication du dépôt GitHub
 - [x] Rédaction de la fiche de cadrage
 - [x] Rédaction du README initial
-- [ ] Collecte automatisée des fichiers sources
+- [x] Collecte automatisée des fichiers sources
 - [ ] Collecte des données par API
 - [ ] Extraction des données par SQL
 - [ ] Exploration et diagnostic de qualité des données
