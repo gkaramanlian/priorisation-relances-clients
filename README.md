@@ -113,7 +113,7 @@ versionnement par le fichier `.gitignore`.
 - [x] Rédaction de la fiche de cadrage
 - [x] Rédaction du README initial
 - [x] Collecte automatisée des fichiers sources
-- [ ] Collecte des données par API
+- [x] Collecte des données par API
 - [ ] Extraction des données par SQL
 - [ ] Exploration et diagnostic de qualité des données
 - [ ] Nettoyage et transformation

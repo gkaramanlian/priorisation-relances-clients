@@ -28,6 +28,9 @@ dans la documentation méthodologique.
 | 27/12/2026 | P05 – Indicateurs de performance | Trois indicateurs de couverture permettant de comparer les stratégies de relance. | Une estimation directe des encaissements futurs, faute d'historique suffisant sur l'efficacité des relances. |
 | 27/12/2026 | P06 – Cadrage du projet | La formalisation du besoin métier, des utilisateurs et des livrables attendus. | Une problématique limitée à un volume fixe de comptes à traiter. |
 | 27/12/2026 | P07 – Documentation | La structure du README proposée par DataSuits, complétée par un tableau des technologies et un suivi d'avancement. | Les informations trop détaillées déjà présentes dans la fiche de cadrage. |
+| 27/12/2026 | P08 – Vérification des importations | Utilisation de head(), shape, columns.tolist() et sheet_names pour contrôler les données collectées. | Contrôles approfondis reportés à la phase d'exploration et de diagnostic de qualité. |
+| 27/12/2026 | P09 – Documentation du notebook | Rédaction de cellules Markdown présentant les sources, leur utilité métier et les objectifs des traitements. | Descriptions techniques trop détaillées écartées pour privilégier la lisibilité. |
+| 27/12/2026 | P10 – Organisation du notebook | Organisation progressive des cellules, de l'importation des bibliothèques jusqu'à l'export du calendrier mensuel. | Nettoyage et consolidation des données reportés à un notebook distinct. |
 
 ## 3. Prompts de référence
 
@@ -88,3 +91,25 @@ dans la documentation méthodologique.
 > du projet, avec les sources de données, les technologies
 > utilisées, l'organisation du dépôt et une checklist permettant
 > de suivre son avancement.
+
+### P08 – Vérification des importations
+
+> Quels codes Python je peux utiliser pour vérifier que mes fichiers
+> Excel et CSV ont bien été importés ? J'aimerais vérifier le nombre
+> de lignes, les colonnes et les différents onglets en utilisant
+> principalement les méthodes vues pendant la formation.
+
+### P09 – Documentation du notebook
+
+> Peux-tu m'aider à rédiger les cellules Markdown de mon notebook
+> de collecte ? Je voudrais expliquer à quoi sert chaque fichier,
+> quelles informations il apporte et pourquoi il est utile pour
+> répondre à ma problématique métier.
+
+### P10 – Organisation du notebook
+
+> Dans quel ordre tu organiserais les différentes cellules de mon
+> notebook de collecte ? J'aimerais avoir un cheminement logique
+> entre l'importation des bibliothèques, la récupération des fichiers,
+> les vérifications et la collecte des données par API, sans commencer
+> le nettoyage des données à cette étape.
