@@ -1,0 +1,90 @@
+# Journal d'utilisation de l'intelligence artificielle
+
+**Projet :** Ignévia Solutions – Priorisation des relances clients  
+**Auteur :** Garbis Karamanlian  
+**Outil utilisé :** ChatGPT
+
+## 1. Cadre d'utilisation
+
+L'intelligence artificielle générative est utilisée comme outil
+d'assistance à la réflexion métier, au développement technique
+et à la documentation du projet.
+
+Ce journal présente une sélection des principaux échanges, reformulés
+pour faciliter leur lecture, ainsi que les arbitrages réalisés au
+cours du projet.
+
+La préparation des données synthétiques est décrite séparément
+dans la documentation méthodologique.
+
+## 2. Historique des échanges
+
+| Date | Prompt | Éléments retenus | Éléments écartés et justification |
+|---|---|---|---|
+| 24/12/2026 | P01 – Problématique | Une problématique intégrant la priorisation des relances et les ressources disponibles. | Une approche uniquement descriptive des impayés, insuffisante pour répondre au besoin décisionnel. |
+| 25/12/2026 | P02 – Recherche d'une API | L'API gouvernementale des jours fériés pour calculer la capacité mensuelle de traitement. | L'API BODACC, dont l'intégration aurait complexifié le rapprochement avec le référentiel client. |
+| 27/12/2026 | P03 – Comportement de paiement | Un historique de paiement sur 36 mois et la prise en compte du retard par rapport à l'échéance contractuelle. | Un historique de 12 mois, peu représentatif dans un contexte de facturation majoritairement annuelle. |
+| 27/12/2026 | P04 – Capacité de traitement | Un calcul dynamique intégrant les jours ouvrés, les effectifs et la productivité quotidienne. | Une capacité fixe de 800 comptes par mois, qui ne tient pas compte des variations du calendrier. |
+| 27/12/2026 | P05 – Indicateurs de performance | Trois indicateurs de couverture permettant de comparer les stratégies de relance. | Une estimation directe des encaissements futurs, faute d'historique suffisant sur l'efficacité des relances. |
+| 27/12/2026 | P06 – Cadrage du projet | La formalisation du besoin métier, des utilisateurs et des livrables attendus. | Une problématique limitée à un volume fixe de comptes à traiter. |
+| 27/12/2026 | P07 – Documentation | La structure du README proposée par DataSuits, complétée par un tableau des technologies et un suivi d'avancement. | Les informations trop détaillées déjà présentes dans la fiche de cadrage. |
+
+## 3. Prompts de référence
+
+### P01 – Formalisation de la problématique
+
+> Je travaille sur un projet de recouvrement client. Le responsable
+> doit répartir chaque mois les comptes à relancer entre quatre
+> collaborateurs, avec une capacité de traitement limitée.
+> Comment formuler ma problématique en une phrase sous la forme
+> « Comment… pour… ? » en faisant ressortir la décision métier ?
+
+### P02 – Recherche d'une API
+
+> Je cherche une API publique et gratuite qui pourrait apporter
+> une information complémentaire à mon projet de recouvrement.
+> Quelles seraient les API les plus pertinentes, sachant que je
+> souhaite conserver une architecture relativement simple ?
+
+### P03 – Comportement de paiement
+
+> La majorité de mes clients sont facturés une fois par an,
+> avec des délais de paiement différents. Est-ce pertinent de
+> calculer un délai moyen de paiement sur 12 mois ?
+> Comment prendre en compte les nouveaux clients qui n'ont
+> encore aucun historique de règlement ?
+
+### P04 – Capacité de traitement
+
+> Le responsable dispose de quatre chargés de recouvrement
+> capables de traiter environ 200 comptes chacun par mois.
+> Cependant, le nombre de jours travaillés varie selon les mois.
+> Comment utiliser l'API des jours fériés pour calculer
+> automatiquement une capacité de traitement plus réaliste ?
+
+### P05 – Indicateurs de performance
+
+> Quels seraient les indicateurs les plus intéressants pour
+> un responsable recouvrement qui souhaite prioriser les relances
+> en fonction des montants échus, de l'ancienneté des créances
+> et du risque client ? Je souhaite pouvoir comparer plusieurs
+> stratégies à capacité de traitement identique.
+
+### P06 – Cadrage du projet
+
+> Le responsable du recouvrement extrait et consolide manuellement
+> plusieurs fichiers chaque mois. Il souhaite automatiser cette
+> préparation, disposer d'une balance enrichie et pouvoir simuler
+> différentes stratégies de relance dans Power BI.
+> Aide-moi à structurer une fiche de cadrage présentant le contexte,
+> le besoin métier, les utilisateurs, les sources de données,
+> les KPI et les livrables attendus.
+
+### P07 – Rédaction du README
+
+> Peux-tu m'aider à rédiger le README de mon projet GitHub
+> en respectant le modèle fourni par DataSuits ?
+> Je souhaite une présentation professionnelle et synthétique
+> du projet, avec les sources de données, les technologies
+> utilisées, l'organisation du dépôt et une checklist permettant
+> de suivre son avancement.
