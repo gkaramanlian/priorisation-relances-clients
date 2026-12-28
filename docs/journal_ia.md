@@ -31,6 +31,11 @@ dans la documentation méthodologique.
 | 27/12/2026 | P08 – Vérification des importations | Utilisation de head(), shape, columns.tolist() et sheet_names pour contrôler les données collectées. | Contrôles approfondis reportés à la phase d'exploration et de diagnostic de qualité. |
 | 27/12/2026 | P09 – Documentation du notebook | Rédaction de cellules Markdown présentant les sources, leur utilité métier et les objectifs des traitements. | Descriptions techniques trop détaillées écartées pour privilégier la lisibilité. |
 | 27/12/2026 | P10 – Organisation du notebook | Organisation progressive des cellules, de l'importation des bibliothèques jusqu'à l'export du calendrier mensuel. | Nettoyage et consolidation des données reportés à un notebook distinct. |
+| 28/12/2026 | P11 – Centralisation des données | Utilisation de la méthode to_sql() pour transférer les DataFrames Pandas dans MySQL. | Importation manuelle des fichiers écartée pour permettre les actualisations mensuelles. |
+| 28/12/2026 | P12 – Connexion MySQL | Diagnostic des erreurs de connexion et actualisation des variables d'environnement. | Création d'un utilisateur supplémentaire écartée pour conserver une configuration locale simple. |
+| 28/12/2026 | P13 – Qualification des données métier | Préparation de questions destinées au responsable du recouvrement pour identifier les règles de gestion et les colonnes utiles. | Hypothèses non confirmées laissées en attente de validation métier. |
+| 28/12/2026 | P14 – Sélection des données SQL | Sélection des colonnes pertinentes à partir des besoins métier et des réponses recueillies. | Informations techniques, commerciales et comptables sans utilité pour les livrables écartées. |
+| 28/12/2026 | P15 – Automatisation des extractions SQL | Lecture des fichiers SQL depuis Python et exécution des requêtes avec pd.read_sql(). | Duplication des requêtes dans le notebook écartée pour faciliter leur maintenance. |
 
 ## 3. Prompts de référence
 
@@ -113,3 +118,42 @@ dans la documentation méthodologique.
 > entre l'importation des bibliothèques, la récupération des fichiers,
 > les vérifications et la collecte des données par API, sans commencer
 > le nettoyage des données à cette étape.
+
+### P11 – Centralisation des données
+
+> J'ai déjà importé tous mes fichiers Excel et CSV dans Python avec
+> Pandas. Est-ce qu'il existe une méthode simple pour envoyer directement
+> mes DataFrames dans MySQL sans avoir à importer manuellement chaque
+> fichier dans Workbench ?
+> Je voudrais pouvoir actualiser mes données tous les mois.
+
+### P12 – Résolution des problèmes de connexion MySQL
+
+> Je rencontre une erreur 1045 lorsque j'essaie de me connecter à MySQL
+> depuis Python alors que ma connexion fonctionne dans Workbench.
+> Comment identifier l'origine du problème et actualiser les identifiants
+> enregistrés dans mon fichier .env ?
+
+### P13 – Qualification des données métier
+
+> Avant de commencer mes extractions SQL, je voudrais échanger avec
+> mon ancien responsable pour valider la signification des colonnes
+> et les règles de gestion du recouvrement.
+> Peux-tu m'aider à préparer une liste de questions par fichier source
+> en tenant compte de ma problématique et de mes trois KPI ?
+
+### P14 – Sélection des données SQL
+
+> À partir des réponses obtenues auprès du responsable du recouvrement,
+> peux-tu m'aider à identifier les colonnes à conserver dans chaque
+> extraction SQL et à justifier celles que l'on peut écarter ?
+> Je souhaite rester dans le périmètre défini dans ma fiche projet
+> sans ajouter de nouveaux indicateurs.
+
+### P15 – Automatisation des extractions SQL
+
+> Mes requêtes SQL sont déjà écrites et enregistrées dans des fichiers
+> .sql depuis MySQL Workbench. Comment les exécuter directement dans
+> mon notebook Python sans avoir à les recopier ?
+> Je voudrais récupérer les résultats dans des DataFrames Pandas,
+> vérifier leurs dimensions et les exporter au format CSV.

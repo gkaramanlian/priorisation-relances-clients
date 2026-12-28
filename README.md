@@ -114,7 +114,7 @@ versionnement par le fichier `.gitignore`.
 - [x] Rédaction du README initial
 - [x] Collecte automatisée des fichiers sources
 - [x] Collecte des données par API
-- [ ] Extraction des données par SQL
+- [x] Extraction des données par SQL
 - [ ] Exploration et diagnostic de qualité des données
 - [ ] Nettoyage et transformation
 - [ ] Agrégation et consolidation des données
