@@ -115,9 +115,9 @@ versionnement par le fichier `.gitignore`.
 - [x] Collecte automatisée des fichiers sources
 - [x] Collecte des données par API
 - [x] Extraction des données par SQL
-- [ ] Exploration et diagnostic de qualité des données
-- [ ] Nettoyage et transformation
-- [ ] Agrégation et consolidation des données
+- [x] Exploration et diagnostic de qualité des données
+- [x] Nettoyage et transformation
+- [x] Agrégation et consolidation des données
 - [ ] Modélisation et création de la base MySQL
 - [ ] Analyse descriptive du portefeuille
 - [ ] Construction du modèle de priorisation

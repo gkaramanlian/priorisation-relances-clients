@@ -36,6 +36,9 @@ dans la documentation méthodologique.
 | 28/12/2026 | P13 – Qualification des données métier | Préparation de questions destinées au responsable du recouvrement pour identifier les règles de gestion et les colonnes utiles. | Hypothèses non confirmées laissées en attente de validation métier. |
 | 28/12/2026 | P14 – Sélection des données SQL | Sélection des colonnes pertinentes à partir des besoins métier et des réponses recueillies. | Informations techniques, commerciales et comptables sans utilité pour les livrables écartées. |
 | 28/12/2026 | P15 – Automatisation des extractions SQL | Lecture des fichiers SQL depuis Python et exécution des requêtes avec pd.read_sql(). | Duplication des requêtes dans le notebook écartée pour faciliter leur maintenance. |
+| 29/12/2026 | P16 – Diagnostic de qualité des données | Identification des doublons, des valeurs manquantes et des incohérences métier à l'aide de pandas. | Suppression systématique des valeurs manquantes écartée, certaines étant justifiées par les règles métier. |
+| 29/12/2026 | P17 – Harmonisation des données | Uniformisation des noms de colonnes, standardisation des SIREN et SIRET et conversion des dates. | Conversion systématique des identifiants internes écartée, les formats ASW et CMS étant déjà homogènes. |
+| 29/12/2026 | P18 – Consolidation des données | Sélection des clés de jointure, consolidation des différentes sources et contrôle de l'intégrité comptable. | Jointures directes sur les comptes clients écartées lorsque les différences de granularité présentent un risque de duplication des montants. |
 
 ## 3. Prompts de référence
 
@@ -157,3 +160,29 @@ dans la documentation méthodologique.
 > mon notebook Python sans avoir à les recopier ?
 > Je voudrais récupérer les résultats dans des DataFrames Pandas,
 > vérifier leurs dimensions et les exporter au format CSV.
+
+### P16 – Diagnostic de qualité des données
+
+> Je dispose de plusieurs fichiers contenant des données comptables,
+> commerciales et financières relatives au recouvrement client.
+> Quels contrôles de qualité puis-je réaliser avec pandas pour
+> identifier les doublons, les valeurs manquantes et les incohérences
+> métier tout en distinguant les anomalies des situations légitimes ?
+
+### P17 – Harmonisation des données
+
+> Mes différentes sources présentent des noms de colonnes et des
+> formats de données hétérogènes. Certains identifiants SIREN et
+> SIRET ont également perdu leurs zéros initiaux lors de l'importation.
+> Comment harmoniser ces données avec pandas afin de préparer
+> les futures jointures entre les différentes sources ?
+
+### P18 – Consolidation des données
+
+> Je souhaite enrichir ma balance âgée avec les informations issues
+> des portefeuilles clients, des litiges, des données juridiques,
+> des scores de solvabilité et de l'historique des paiements.
+> Comment consolider ces sources présentant des niveaux de granularité
+> différents tout en conservant une ligne par pièce comptable ?
+> Quels contrôles mettre en place pour garantir la conservation
+> des montants comptables avant et après les jointures ?
