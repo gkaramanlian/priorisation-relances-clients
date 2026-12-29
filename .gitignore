@@ -22,3 +22,6 @@ __pycache__/
 
 # Variantes des fichiers de configuration sensibles
 .env.*
+
+# Journaux d'exécution des scripts Python
+*.log

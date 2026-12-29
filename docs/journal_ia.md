@@ -39,6 +39,7 @@ dans la documentation méthodologique.
 | 29/12/2026 | P16 – Diagnostic de qualité des données | Identification des doublons, des valeurs manquantes et des incohérences métier à l'aide de pandas. | Suppression systématique des valeurs manquantes écartée, certaines étant justifiées par les règles métier. |
 | 29/12/2026 | P17 – Harmonisation des données | Uniformisation des noms de colonnes, standardisation des SIREN et SIRET et conversion des dates. | Conversion systématique des identifiants internes écartée, les formats ASW et CMS étant déjà homogènes. |
 | 29/12/2026 | P18 – Consolidation des données | Sélection des clés de jointure, consolidation des différentes sources et contrôle de l'intégrité comptable. | Jointures directes sur les comptes clients écartées lorsque les différences de granularité présentent un risque de duplication des montants. |
+| 29/12/2026 | P19 – Automatisation du pipeline | Adaptation du modèle de script fourni par DataSuits aux traitements validés dans le notebook, avec journalisation et contrôles automatisés. | Automatisation des analyses métier écartée à ce stade afin de conserver un pipeline dédié à la préparation des données. |
 
 ## 3. Prompts de référence
 
@@ -186,3 +187,11 @@ dans la documentation méthodologique.
 > différents tout en conservant une ligne par pièce comptable ?
 > Quels contrôles mettre en place pour garantir la conservation
 > des montants comptables avant et après les jointures ?
+
+### P19 – Automatisation du pipeline
+
+> Comment adapter le modèle de pipeline Python fourni dans
+> la séquence 4 de la formation aux traitements réalisés
+> dans mon notebook de préparation des données ?
+> Je souhaite automatiser leur exécution, conserver les
+> contrôles d'intégrité et disposer d'un journal d'exécution.

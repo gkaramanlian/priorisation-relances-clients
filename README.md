@@ -118,6 +118,7 @@ versionnement par le fichier `.gitignore`.
 - [x] Exploration et diagnostic de qualité des données
 - [x] Nettoyage et transformation
 - [x] Agrégation et consolidation des données
+- [x] Automatisation du pipeline de préparation des données
 - [ ] Modélisation et création de la base MySQL
 - [ ] Analyse descriptive du portefeuille
 - [ ] Construction du modèle de priorisation
