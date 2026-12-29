@@ -43,6 +43,8 @@ dans la documentation méthodologique.
 | 29/12/2026 | P20 – Modélisation relationnelle | Identification des entités, des attributs, des clés primaires et des cardinalités à partir de la balance enrichie. | Conservation d'une table unique écartée afin de limiter les redondances et de garantir l'intégrité référentielle. |
 | 29/12/2026 | P21 – Création et automatisation de la base MySQL | Création des tables, définition des contraintes, automatisation du chargement, gestion des transactions et contrôles d'intégrité. | Utilisation du paramètre replace écartée afin de préserver les contraintes relationnelles. |
 | 29/12/2026 | P22 – Protection des données et RGPD | Démonstration de la pseudonymisation par SHA-256, gestion des habilitations MySQL, réflexion sur la conservation et rédaction de la documentation RGPD. | Modification des identifiants dans la balance opérationnelle écartée afin de préserver les besoins métier de répartition des portefeuilles. |
+| 29/12/2026 | P23 – Développement de l'API REST | Adaptation du kit FastAPI fourni par DataSuits, création de routes de consultation et utilisation du compte MySQL en lecture seule. | Limitation du nombre de routes aux besoins métier afin de conserver une architecture simple. |
+| 29/12/2026 | P24 – Sécurisation et contrôle de l'API | Authentification par clé API, validation des paramètres, contrôle des codes HTTP et documentation Swagger UI. | Déploiement externe écarté, une exécution locale étant suffisante dans le cadre du projet. |
 
 ## 3. Prompts de référence
 
@@ -222,3 +224,18 @@ dans la documentation méthodologique.
 > Je souhaite notamment démontrer la pseudonymisation des
 > collaborateurs, la gestion des droits d'accès à MySQL
 > et documenter les règles de conservation des données.
+
+### P23 – Développement de l'API REST
+
+> Je souhaite développer une API REST à partir de ma base
+> de données MySQL en reprenant les méthodes enseignées
+> dans le kit pédagogique DataSuits.
+> Comment adapter les fichiers fournis à mon projet de
+> recouvrement tout en conservant une architecture simple ?
+
+### P24 – Sécurisation et contrôle de l'API
+
+> Comment sécuriser les accès à mon API avec le compte MySQL
+> en lecture seule déjà créé et une clé stockée dans le fichier .env ?
+> Quels tests réaliser pour vérifier le fonctionnement des routes,
+> la gestion des erreurs et la validité des réponses HTTP ?

@@ -126,7 +126,8 @@ versionnement par le fichier `.gitignore`.
 - [x] Rédaction de la fiche RGPD
 - [ ] Analyse descriptive du portefeuille
 - [ ] Construction du modèle de priorisation
-- [ ] Développement de l'API REST
+- [x] Développement de l'API REST
+- [ ] Intégration des indicateurs de couverture dans l'API
 - [ ] Génération de la balance enrichie et priorisée
 - [ ] Création du tableau de bord Power BI
 - [ ] Documentation technique et fonctionnelle
