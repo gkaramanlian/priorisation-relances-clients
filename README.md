@@ -113,17 +113,21 @@ versionnement par le fichier `.gitignore`.
 - [x] Rédaction de la fiche de cadrage
 - [x] Rédaction du README initial
 - [x] Collecte automatisée des fichiers sources
-- [x] Collecte des données par API
+- [x] Collecte de données par API
 - [x] Extraction des données par SQL
 - [x] Exploration et diagnostic de qualité des données
-- [x] Nettoyage et transformation
+- [x] Nettoyage et transformation des données
 - [x] Agrégation et consolidation des données
 - [x] Automatisation du pipeline de préparation des données
-- [ ] Modélisation et création de la base MySQL
+- [x] Modélisation et création de la base MySQL
+- [x] Automatisation du chargement et contrôle de l'intégrité des données
+- [x] Création du dictionnaire de données
+- [x] Mise en œuvre de mesures de protection des données et de gestion des accès
+- [x] Rédaction de la fiche RGPD
 - [ ] Analyse descriptive du portefeuille
 - [ ] Construction du modèle de priorisation
 - [ ] Développement de l'API REST
-- [ ] Génération de la balance enrichie
+- [ ] Génération de la balance enrichie et priorisée
 - [ ] Création du tableau de bord Power BI
 - [ ] Documentation technique et fonctionnelle
 - [ ] Rapport professionnel et soutenance

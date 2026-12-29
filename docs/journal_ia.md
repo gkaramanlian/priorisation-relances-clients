@@ -40,6 +40,9 @@ dans la documentation méthodologique.
 | 29/12/2026 | P17 – Harmonisation des données | Uniformisation des noms de colonnes, standardisation des SIREN et SIRET et conversion des dates. | Conversion systématique des identifiants internes écartée, les formats ASW et CMS étant déjà homogènes. |
 | 29/12/2026 | P18 – Consolidation des données | Sélection des clés de jointure, consolidation des différentes sources et contrôle de l'intégrité comptable. | Jointures directes sur les comptes clients écartées lorsque les différences de granularité présentent un risque de duplication des montants. |
 | 29/12/2026 | P19 – Automatisation du pipeline | Adaptation du modèle de script fourni par DataSuits aux traitements validés dans le notebook, avec journalisation et contrôles automatisés. | Automatisation des analyses métier écartée à ce stade afin de conserver un pipeline dédié à la préparation des données. |
+| 29/12/2026 | P20 – Modélisation relationnelle | Identification des entités, des attributs, des clés primaires et des cardinalités à partir de la balance enrichie. | Conservation d'une table unique écartée afin de limiter les redondances et de garantir l'intégrité référentielle. |
+| 29/12/2026 | P21 – Création et automatisation de la base MySQL | Création des tables, définition des contraintes, automatisation du chargement, gestion des transactions et contrôles d'intégrité. | Utilisation du paramètre replace écartée afin de préserver les contraintes relationnelles. |
+| 29/12/2026 | P22 – Protection des données et RGPD | Démonstration de la pseudonymisation par SHA-256, gestion des habilitations MySQL, réflexion sur la conservation et rédaction de la documentation RGPD. | Modification des identifiants dans la balance opérationnelle écartée afin de préserver les besoins métier de répartition des portefeuilles. |
 
 ## 3. Prompts de référence
 
@@ -195,3 +198,27 @@ dans la documentation méthodologique.
 > dans mon notebook de préparation des données ?
 > Je souhaite automatiser leur exécution, conserver les
 > contrôles d'intégrité et disposer d'un journal d'exécution.
+
+### P20 – Modélisation relationnelle
+
+> Je dispose d'une balance enrichie contenant 50 colonnes
+> et plusieurs niveaux de granularité.
+> Comment identifier les entités métier, leurs attributs,
+> leurs clés primaires et leurs cardinalités afin de construire
+> un modèle conceptuel et physique de données cohérent ?
+
+### P21 – Création et automatisation de la base MySQL
+
+> Comment créer et alimenter une base relationnelle MySQL
+> à partir de mes données préparées avec pandas ?
+> Comment automatiser son actualisation mensuelle tout en
+> respectant les clés étrangères, en conservant la structure
+> des tables et en contrôlant l'intégrité des données ?
+
+### P22 – Protection des données et RGPD
+
+> Comment appliquer les principes de protection des données
+> étudiés pendant la formation à mon projet de recouvrement ?
+> Je souhaite notamment démontrer la pseudonymisation des
+> collaborateurs, la gestion des droits d'accès à MySQL
+> et documenter les règles de conservation des données.
