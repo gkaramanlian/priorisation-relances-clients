@@ -15,11 +15,13 @@ auprès d'entreprises privées et d'organismes publics.
 Son activité repose principalement sur des contrats de maintenance
 récurrents, majoritairement facturés annuellement en début de période.
 
-Au 1er décembre 2026, son portefeuille présente les caractéristiques
+Au 1er décembre 2026, sur la base de la balance âgée arrêtée
+au 30 novembre 2026, son portefeuille présente les caractéristiques
 suivantes :
 
 | Indicateur | Valeur |
 |---|---:|
+| Entreprises | 9 800 |
 | Comptes clients | 12 000 |
 | Pièces comptables ouvertes | 12 784 |
 | Encours net | 16,18 M€ |
@@ -28,8 +30,11 @@ suivantes :
 
 Chaque mois, le responsable du recouvrement consolide manuellement
 plusieurs extractions issues de différents systèmes d'information
-afin d'analyser son portefeuille et de répartir les actions de
-relance entre ses collaborateurs.
+afin d'analyser son portefeuille et d'organiser les actions de
+relance de ses collaborateurs.
+
+La capacité de traitement de l'équipe ne permet pas de relancer
+l'ensemble des comptes éligibles au cours d'un même mois.
 
 ### Problématique
 
@@ -45,13 +50,44 @@ disponibles ?**
 - **Chargés de recouvrement** : identification des comptes prioritaires
   et des actions à engager.
 
+### Livrables
+
+Le projet repose sur trois livrables complémentaires.
+
+| Livrable | Objectif | Utilisateur |
+|---|---|---|
+| Analyse descriptive Python | Identifier les principaux enjeux financiers du portefeuille | Responsable du recouvrement |
+| Balance Excel enrichie et priorisée | Organiser les relances selon cinq niveaux de priorité | Chargés de recouvrement |
+| Simulateur décisionnel Power BI | Comparer les stratégies de recouvrement selon les ressources disponibles | Responsable du recouvrement |
+
+Le modèle de priorisation repose sur trois critères :
+
+- Le montant des créances relançables.
+- L'ancienneté des retards de paiement.
+- Le niveau de risque client.
+
+La stratégie de référence est calculée en Python et restituée
+dans Excel selon cinq niveaux de priorité, de P1 à P5.
+
+Le simulateur Power BI permettra d'ajuster les pondérations
+et les capacités de traitement afin de comparer différents
+scénarios de recouvrement.
+
 ### Indicateurs clés
 
 - Taux de couverture de l'échu relançable.
-- Taux de couverture des créances de plus de 90 jours.
-- Taux de couverture de l'échu des clients à risque élevé.
+- Taux de couverture des créances relançables de plus de 90 jours.
+- Taux de couverture de l'échu relançable des clients à risque élevé ou critique.
+
+Ces indicateurs permettent d'évaluer la part des montants
+couverts par les actions de relance planifiées en fonction
+de la stratégie retenue et des ressources disponibles.
+
+Ils ne constituent pas une prévision des encaissements futurs.
 
 ## 2. Les données
+
+### Sources de données
 
 | Source | Format | Utilisation |
 |---|---|---|
@@ -72,39 +108,101 @@ Le projet s'appuie sur une problématique métier réelle et sur des
 structures de données issues d'extractions professionnelles.
 
 Pour des raisons de confidentialité, l'entreprise, son secteur
-d'activité et les données individuelles ont été remplacés par des
-éléments fictifs en amont du projet.
+d'activité et les données individuelles sont fictifs.
 
-### Technologies prévues
+Les fichiers de données et les variables d'environnement sont
+exclus du dépôt GitHub.
+
+Les mesures de protection des données, de pseudonymisation
+et de gestion des habilitations sont présentées dans la fiche RGPD.
+
+### Technologies utilisées et prévues
 
 | Technologie | Utilisation |
 |---|---|
-| Python | Automatisation des traitements |
-| Pandas / NumPy | Nettoyage, transformation et agrégation |
-| Matplotlib / Seaborn | Analyse exploratoire et visualisation |
-| MySQL | Stockage et interrogation des données |
-| FastAPI | Mise à disposition des données par API REST |
-| Power BI / DAX | Pilotage et simulation des stratégies |
-| Excel | Restitution opérationnelle |
-| Git / GitHub | Gestion des versions et documentation |
+| Python | Automatisation des traitements et développement du modèle de priorisation |
+| JupyterLab | Développement, exécution et documentation des notebooks |
+| Pandas / NumPy | Nettoyage, transformation, agrégation et scoring |
+| Requests | Collecte de données par API et tests des routes REST |
+| Matplotlib / Seaborn | Analyse descriptive et visualisation des données |
+| MySQL | Stockage relationnel et interrogation des données |
+| SQLAlchemy / PyMySQL | Connexion entre Python et MySQL |
+| FastAPI / Uvicorn | Développement et exécution de l'API REST |
+| Swagger UI | Documentation interactive et tests de l'API |
+| Openpyxl | Génération et mise en forme du classeur Excel |
+| Excel | Restitution opérationnelle du portefeuille priorisé |
+| Power BI / DAX | Pilotage et simulation des stratégies de recouvrement |
+| Git / GitHub | Gestion des versions et documentation du projet |
 
 ## 3. L'organisation du dépôt
 
-- `data/raw/` : les données brutes, telles que reçues, jamais modifiées
-- `data/processed/` : les données nettoyées, prêtes pour l'analyse
-- `notebooks/` : les notebooks Jupyter d'exploration et d'analyse
-- `scripts/` : les scripts Python du projet
-- `sql/` : les requêtes SQL
-- `api/` : l'API du projet
-- `dashboard/` : le rapport Power BI et ses captures d'écran
-- `docs/` : la fiche projet et les documents du projet
+### Arborescence
 
-Les fichiers de données brutes et transformées sont exclus du
-versionnement par le fichier `.gitignore`.
+| Répertoire | Contenu |
+|---|---|
+| `data/raw/` | Données sources et extractions SQL |
+| `data/processed/` | Données nettoyées, consolidées et priorisées |
+| `notebooks/` | Notebooks Jupyter et documentation des traitements |
+| `scripts/` | Scripts Python d'automatisation |
+| `sql/` | Requêtes d'extraction, de création et de gestion de la base |
+| `api/` | Application FastAPI et documentation associée |
+| `dashboard/` | Rapport Power BI et captures d'écran |
+| `docs/` | Documentation métier et technique du projet |
+
+Les fichiers de données brutes et transformées sont exclus
+du versionnement par le fichier `.gitignore`.
+
+### Notebooks
+
+| Notebook | Description |
+|---|---|
+| `01_collecte_donnees.ipynb` | Collecte des fichiers sources et des données issues de l'API publique |
+| `02_extraction_sql.ipynb` | Extraction automatisée des données par SQL |
+| `03_preparation_donnees.ipynb` | Diagnostic, nettoyage et consolidation des données |
+| `04_modelisation_base.ipynb` | Modélisation relationnelle, stockage MySQL et protection des données |
+| `05_api.ipynb` | Développement et contrôle de l'API REST |
+| `06_analyse_descriptive.ipynb` | Analyse descriptive du portefeuille clients |
+| `07_priorisation_relances.ipynb` | Qualification des créances, scoring et génération du livrable Excel |
+
+### Automatisation des traitements
+
+Deux scripts Python permettent d'automatiser la préparation
+et le chargement des données.
+
+| Script | Description |
+|---|---|
+| `scripts/pipeline.py` | Nettoyage, harmonisation, consolidation et contrôle des données |
+| `scripts/charger_base.py` | Actualisation de la base relationnelle et contrôle des données chargées |
+
+### Mise à disposition des données
+
+Une API REST développée avec FastAPI permet de consulter
+les données agrégées du portefeuille et de simuler les indicateurs
+de couverture selon une capacité de traitement donnée.
+
+| Méthode | Route | Description |
+|---|---|---|
+| GET | `/` | Présentation de l'API |
+| GET | `/portefeuille` | Consultation des montants comptables |
+| GET | `/calendrier/{annee}` | Consultation des jours ouvrés par mois |
+| GET | `/couverture/{capacite}` | Simulation des trois indicateurs de couverture |
+
+Les routes sont protégées par une clé API.
+
+La consultation des indicateurs de couverture nécessite
+la génération préalable du classeur Excel de priorisation
+par le notebook `07_priorisation_relances.ipynb`.
+
+Les modalités de configuration et d'utilisation sont détaillées
+dans la [documentation de l'API REST](api/README.md).
 
 ### Documentation
 
 - [Fiche de cadrage du projet](docs/fiche-projet.md)
+- [Dictionnaire des données et modélisation](docs/dictionnaire_donnees.md)
+- [Fiche de confidentialité et RGPD](docs/fiche_rgpd.md)
+- [Documentation de l'API REST](api/README.md)
+- [Journal d'utilisation de l'intelligence artificielle](docs/journal_ia.md)
 
 ## 4. L'avancement
 
@@ -124,11 +222,11 @@ versionnement par le fichier `.gitignore`.
 - [x] Création du dictionnaire de données
 - [x] Mise en œuvre de mesures de protection des données et de gestion des accès
 - [x] Rédaction de la fiche RGPD
-- [x] Analyse descriptive du portefeuille
-- [ ] Construction du modèle de priorisation
 - [x] Développement de l'API REST
-- [ ] Intégration des indicateurs de couverture dans l'API
-- [ ] Génération de la balance enrichie et priorisée
+- [x] Analyse descriptive du portefeuille
+- [x] Construction du modèle de priorisation
+- [x] Génération de la balance enrichie et priorisée
+- [x] Intégration des indicateurs de couverture dans l'API
 - [ ] Création du tableau de bord Power BI
 - [ ] Documentation technique et fonctionnelle
 - [ ] Rapport professionnel et soutenance
@@ -151,4 +249,4 @@ choix écartés sont documentés dans le journal d'utilisation de l'IA.
 
 **Garbis Karamanlian**  
 Formation Data Analyst & IA — DataSuits  
-Certification RNCP37827BC01 — Développeur en intelligence artificielle
+Certification RNCP37827BC01 — Bloc 1 du titre Développeur en intelligence artificielle

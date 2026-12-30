@@ -46,6 +46,9 @@ dans la documentation méthodologique.
 | 29/12/2026 | P23 – Développement de l'API REST | Adaptation du kit FastAPI fourni par DataSuits, création de routes de consultation et utilisation du compte MySQL en lecture seule. | Limitation du nombre de routes aux besoins métier afin de conserver une architecture simple. |
 | 29/12/2026 | P24 – Sécurisation et contrôle de l'API | Authentification par clé API, validation des paramètres, contrôle des codes HTTP et documentation Swagger UI. | Déploiement externe écarté, une exécution locale étant suffisante dans le cadre du projet. |
 | 30/12/2026 | P25 – Analyse descriptive du portefeuille | Analyse de la répartition des encours, de l'ancienneté des créances et de leur concentration avec Pandas et Seaborn. | Analyses complémentaires des profils clients, des litiges et des comportements de paiement écartées afin de limiter les redondances avec le modèle de priorisation. |
+| 30/12/2026 | P26 – Granularité du modèle de priorisation | Distinction entre la pièce comptable pour les calculs, le compte ASW pour la charge de travail et le SIREN pour la consolidation du risque. | Priorisation exclusivement par SIREN écartée en raison de la gestion potentiellement indépendante des établissements. |
+| 30/12/2026 | P27 – Construction du score de priorité | Utilisation de grilles de notation simples et des pondérations recueillies auprès du responsable recouvrement. | Modélisation prédictive écartée afin de privilégier une méthode explicable et compatible avec les besoins métier. |
+| 30/12/2026 | P28 – Exploitation du modèle de priorisation | Génération d'un classeur Excel opérationnel et intégration des trois indicateurs de couverture dans l'API REST. | Paramétrage dynamique dans Excel écarté afin de centraliser les simulations dans Power BI. |
 
 ## 3. Prompts de référence
 
@@ -249,3 +252,28 @@ dans la documentation méthodologique.
 > Je souhaite limiter cette analyse aux observations nécessaires
 > à la compréhension de la problématique métier, compte tenu
 > des fonctionnalités prévues dans Power BI.
+
+### P26 – Granularité du modèle de priorisation
+
+> Quels sont les avantages et les inconvénients d'une priorisation
+> des relances par facture, par compte client ou par SIREN ?
+> Une même entreprise peut disposer de plusieurs établissements
+> dont les comptabilités sont indépendantes.
+> Quelle granularité retenir pour estimer la charge de travail ?
+
+### P27 – Construction du score de priorité
+
+> Comment construire un score de priorité simple et explicable
+> à partir du montant des créances, de leur ancienneté
+> et du risque client ?
+> Je souhaite respecter les pondérations communiquées par
+> le responsable recouvrement et obtenir cinq niveaux de priorité.
+
+### P28 – Exploitation du modèle de priorisation
+
+> Comment organiser l'export Excel pour permettre aux chargés
+> de recouvrement de consulter leurs comptes prioritaires
+> et le détail des factures associées ?
+> Comment réutiliser ces résultats dans mon API REST pour
+> calculer les indicateurs de couverture selon une capacité
+> de traitement donnée ?

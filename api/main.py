@@ -3,6 +3,12 @@ import os
 from fastapi import FastAPI, Depends, HTTPException
 from fastapi.security import APIKeyHeader
 
+# Manipulation des données
+import pandas as pd
+
+# Gestion des chemins de fichiers
+from pathlib import Path
+
 # Importation de la fonction de lecture SQL
 from base import lire
 
@@ -89,3 +95,72 @@ def calendrier(annee: int):
         )
 
     return resultat
+
+    # Route de simulation des indicateurs de couverture
+@app.get(
+    "/couverture/{capacite}",
+    summary="Calculer les indicateurs de couverture",
+    description="Calcule les trois taux de couverture selon la capacité "
+                "de traitement et la stratégie de référence.",
+    tags=["Recouvrement"]
+)
+def couverture(capacite: int):
+
+    # Définition du chemin de la balance priorisée
+    chemin = (
+        Path(__file__).resolve().parent.parent
+        / "data/processed/balance_priorisee.xlsx"
+    )
+
+    # Vérification de la disponibilité du fichier
+    if not chemin.exists():
+        raise HTTPException(
+            status_code=503,
+            detail="Balance priorisée indisponible."
+        )
+
+    # Lecture des comptes priorisés
+    df_comptes = pd.read_excel(
+        chemin,
+        sheet_name="Priorisation"
+    )
+
+    # Vérification de la capacité demandée
+    if capacite < 1 or capacite > len(df_comptes):
+        raise HTTPException(
+            status_code=422,
+            detail=f"La capacité doit être comprise entre 1 et {len(df_comptes)}."
+        )
+
+    # Sélection des comptes selon leur rang de priorité
+    df_selection = df_comptes.nsmallest(
+        capacite,
+        "rang_priorite"
+    )
+
+    # Fonction de calcul du taux de couverture
+    def calculer_taux(colonne):
+
+        total = df_comptes[colonne].sum()
+
+        if total == 0:
+            return None
+
+        return round(
+            float(df_selection[colonne].sum() / total * 100),
+            2
+        )
+
+    # Restitution des indicateurs au format JSON
+    return {
+        "comptes_selectionnes": capacite,
+        "couverture_echu_pct": calculer_taux(
+            "montant_relancable"
+        ),
+        "couverture_ancien_pct": calculer_taux(
+            "montant_relancable_ancien"
+        ),
+        "couverture_risque_pct": calculer_taux(
+            "montant_relancable_risque"
+        )
+    }
