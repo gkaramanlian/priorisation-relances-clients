@@ -45,6 +45,7 @@ dans la documentation méthodologique.
 | 29/12/2026 | P22 – Protection des données et RGPD | Démonstration de la pseudonymisation par SHA-256, gestion des habilitations MySQL, réflexion sur la conservation et rédaction de la documentation RGPD. | Modification des identifiants dans la balance opérationnelle écartée afin de préserver les besoins métier de répartition des portefeuilles. |
 | 29/12/2026 | P23 – Développement de l'API REST | Adaptation du kit FastAPI fourni par DataSuits, création de routes de consultation et utilisation du compte MySQL en lecture seule. | Limitation du nombre de routes aux besoins métier afin de conserver une architecture simple. |
 | 29/12/2026 | P24 – Sécurisation et contrôle de l'API | Authentification par clé API, validation des paramètres, contrôle des codes HTTP et documentation Swagger UI. | Déploiement externe écarté, une exécution locale étant suffisante dans le cadre du projet. |
+| 30/12/2026 | P25 – Analyse descriptive du portefeuille | Analyse de la répartition des encours, de l'ancienneté des créances et de leur concentration avec Pandas et Seaborn. | Analyses complémentaires des profils clients, des litiges et des comportements de paiement écartées afin de limiter les redondances avec le modèle de priorisation. |
 
 ## 3. Prompts de référence
 
@@ -239,3 +240,12 @@ dans la documentation méthodologique.
 > en lecture seule déjà créé et une clé stockée dans le fichier .env ?
 > Quels tests réaliser pour vérifier le fonctionnement des routes,
 > la gestion des erreurs et la validité des réponses HTTP ?
+
+### P25 – Analyse descriptive du portefeuille
+
+> Quelles analyses descriptives seraient pertinentes pour
+> caractériser mon portefeuille de créances et justifier
+> les critères de priorisation des relances ?
+> Je souhaite limiter cette analyse aux observations nécessaires
+> à la compréhension de la problématique métier, compte tenu
+> des fonctionnalités prévues dans Power BI.

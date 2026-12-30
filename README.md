@@ -124,7 +124,7 @@ versionnement par le fichier `.gitignore`.
 - [x] Création du dictionnaire de données
 - [x] Mise en œuvre de mesures de protection des données et de gestion des accès
 - [x] Rédaction de la fiche RGPD
-- [ ] Analyse descriptive du portefeuille
+- [x] Analyse descriptive du portefeuille
 - [ ] Construction du modèle de priorisation
 - [x] Développement de l'API REST
 - [ ] Intégration des indicateurs de couverture dans l'API
