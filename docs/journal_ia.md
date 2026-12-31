@@ -49,6 +49,13 @@ dans la documentation méthodologique.
 | 30/12/2026 | P26 – Granularité du modèle de priorisation | Distinction entre la pièce comptable pour les calculs, le compte ASW pour la charge de travail et le SIREN pour la consolidation du risque. | Priorisation exclusivement par SIREN écartée en raison de la gestion potentiellement indépendante des établissements. |
 | 30/12/2026 | P27 – Construction du score de priorité | Utilisation de grilles de notation simples et des pondérations recueillies auprès du responsable recouvrement. | Modélisation prédictive écartée afin de privilégier une méthode explicable et compatible avec les besoins métier. |
 | 30/12/2026 | P28 – Exploitation du modèle de priorisation | Génération d'un classeur Excel opérationnel et intégration des trois indicateurs de couverture dans l'API REST. | Paramétrage dynamique dans Excel écarté afin de centraliser les simulations dans Power BI. |
+| 30/12/2026 | P29 – Conception du simulateur Power BI | Définition des paramètres de ressources, calcul de la capacité mensuelle et création des mesures DAX de référence. | Utilisation d'une capacité de traitement fixe écartée afin de permettre la simulation de différents scénarios. |
+| 30/12/2026 | P30 – Priorisation dynamique en DAX | Adaptation du modèle Python en DAX avec des pondérations modifiables, un classement dynamique et un contrôle de validité des pondérations. | Utilisation exclusive du classement Python écartée afin de permettre la comparaison des stratégies. |
+| 30/12/2026 | P31 – Optimisation des performances Power BI | Analyse des temps d'exécution, utilisation de TOPN et RANKX et précalcul du rang de départage dans Power Query. | Première méthode de classement par comparaisons successives écartée en raison de temps de réponse supérieurs à huit secondes. |
+| 30/12/2026 | P32 – Comparaison des stratégies | Calcul des trois indicateurs de couverture et des écarts en points de pourcentage à capacité de traitement identique. | Comparaison de stratégies à ressources différentes écartée afin d'isoler l'effet des pondérations. |
+| 31/12/2026 | P33 – Conception du rapport Power BI | Organisation du rapport en deux pages complémentaires, définition de la charte graphique et hiérarchisation des indicateurs. | Regroupement de l'ensemble des fonctionnalités sur une seule page écarté afin de préserver la lisibilité du rapport. |
+| 31/12/2026 | P34 – Construction du plan de relance | Synchronisation des paramètres, visualisation de la charge de travail par collaborateur et création d'une liste dynamique des comptes prioritaires. | Réaffectation automatique des comptes écartée afin de conserver la responsabilité des arbitrages au responsable du recouvrement. |
+| 31/12/2026 | P35 – Contrôle et validation du simulateur | Vérification de la cohérence des résultats entre Python, FastAPI et Power BI, tests des filtres, des scénarios et des performances. | Suppression de la page de contrôle écartée afin de faciliter la maintenance et les vérifications ultérieures. |
 
 ## 3. Prompts de référence
 
@@ -277,3 +284,51 @@ dans la documentation méthodologique.
 > Comment réutiliser ces résultats dans mon API REST pour
 > calculer les indicateurs de couverture selon une capacité
 > de traitement donnée ?
+
+### P29 – Conception du simulateur Power BI
+
+> Je souhaite permettre au responsable du recouvrement de modifier
+> le nombre de collaborateurs, leur productivité, leurs absences
+> et le temps consacré aux relances. Comment calculer une capacité
+> mensuelle dynamique en tenant compte des jours ouvrés du mois ?
+
+### P30 – Priorisation dynamique en DAX
+
+> Mon modèle Python calcule un score de priorité à partir du
+> montant, de l'ancienneté et du risque client.
+> Comment reproduire ce classement dans Power BI avec des
+> pondérations modifiables tout en conservant les mêmes règles
+> de départage des comptes ?
+
+### P31 – Optimisation des performances Power BI
+
+> Lorsque je modifie le curseur d'effectif, Power BI met environ
+> neuf secondes à afficher les résultats.
+> Comment identifier l'origine du ralentissement et optimiser
+> mes mesures DAX sans modifier les résultats métier ?
+
+### P32 – Comparaison des stratégies
+
+> Comment comparer les résultats de la stratégie de référence
+> calculée en Python avec ceux d'une stratégie simulée dans
+> Power BI, en conservant la même capacité de traitement ?
+
+### P33 – Conception du rapport Power BI
+
+> Quelle structure donner à mon rapport Power BI pour permettre
+> au responsable du recouvrement de comparer les stratégies
+> et aux collaborateurs de consulter leur plan de relance ?
+> Je souhaite conserver une interface simple et lisible.
+
+### P34 – Construction du plan de relance
+
+> Comment afficher uniquement les comptes sélectionnés par
+> le simulateur et permettre un filtrage par chargé de
+> recouvrement sans modifier le classement global des comptes ?
+
+### P35 – Contrôle et validation du simulateur
+
+> Quels contrôles effectuer pour vérifier la cohérence des
+> résultats entre mon notebook Python, mon API REST et mon
+> rapport Power BI, notamment lorsque les paramètres de
+> simulation sont modifiés ?

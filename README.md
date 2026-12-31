@@ -67,11 +67,12 @@ Le modèle de priorisation repose sur trois critères :
 - Le niveau de risque client.
 
 La stratégie de référence est calculée en Python et restituée
-dans Excel selon cinq niveaux de priorité, de P1 à P5.
+dans Excel. Elle repose sur une pondération de 20 % pour le
+montant, 50 % pour l'ancienneté et 30 % pour le risque client.
 
-Le simulateur Power BI permettra d'ajuster les pondérations
-et les capacités de traitement afin de comparer différents
-scénarios de recouvrement.
+Le simulateur Power BI permet d'ajuster les pondérations et
+les ressources disponibles afin de comparer différents scénarios
+et d'identifier les comptes à traiter en priorité.
 
 ### Indicateurs clés
 
@@ -84,6 +85,26 @@ couverts par les actions de relance planifiées en fonction
 de la stratégie retenue et des ressources disponibles.
 
 Ils ne constituent pas une prévision des encaissements futurs.
+
+### Aperçu du simulateur Power BI
+
+#### Simulation des stratégies de recouvrement
+
+Le responsable du recouvrement peut ajuster les ressources
+disponibles et les pondérations du modèle afin de mesurer
+l'impact de ses décisions sur les indicateurs de couverture.
+
+![Simulateur décisionnel](dashboard/02_simulateur_alternatif.png)
+
+#### Plan de relance opérationnel
+
+Les comptes sélectionnés sont présentés par ordre de priorité.
+La répartition des volumes et des montants permet également
+d'analyser la charge de travail des collaborateurs.
+
+![Plan de relance](dashboard/03_plan_relance.png)
+
+[Consulter la documentation du simulateur Power BI](dashboard/README.md)
 
 ## 2. Les données
 
@@ -116,7 +137,7 @@ exclus du dépôt GitHub.
 Les mesures de protection des données, de pseudonymisation
 et de gestion des habilitations sont présentées dans la fiche RGPD.
 
-### Technologies utilisées et prévues
+### Technologies utilisées
 
 | Technologie | Utilisation |
 |---|---|
@@ -131,7 +152,9 @@ et de gestion des habilitations sont présentées dans la fiche RGPD.
 | Swagger UI | Documentation interactive et tests de l'API |
 | Openpyxl | Génération et mise en forme du classeur Excel |
 | Excel | Restitution opérationnelle du portefeuille priorisé |
-| Power BI / DAX | Pilotage et simulation des stratégies de recouvrement |
+| Power BI Desktop | Développement du simulateur décisionnel et du plan de relance |
+| Power Query / M | Préparation des données et précalcul des critères de départage |
+| DAX | Calcul dynamique des scores, des classements et des indicateurs de couverture |
 | Git / GitHub | Gestion des versions et documentation du projet |
 
 ## 3. L'organisation du dépôt
@@ -203,6 +226,7 @@ dans la [documentation de l'API REST](api/README.md).
 - [Fiche de confidentialité et RGPD](docs/fiche_rgpd.md)
 - [Documentation de l'API REST](api/README.md)
 - [Journal d'utilisation de l'intelligence artificielle](docs/journal_ia.md)
+- [Documentation du simulateur Power BI](dashboard/README.md)
 
 ## 4. L'avancement
 
@@ -227,9 +251,13 @@ dans la [documentation de l'API REST](api/README.md).
 - [x] Construction du modèle de priorisation
 - [x] Génération de la balance enrichie et priorisée
 - [x] Intégration des indicateurs de couverture dans l'API
-- [ ] Création du tableau de bord Power BI
-- [ ] Documentation technique et fonctionnelle
-- [ ] Rapport professionnel et soutenance
+- [x] Développement du simulateur décisionnel Power BI
+- [x] Création du plan de relance opérationnel
+- [x] Optimisation des performances des mesures DAX
+- [x] Tests fonctionnels et contrôle de cohérence des résultats
+- [x] Documentation du rapport Power BI
+- [ ] Finalisation de la documentation technique et fonctionnelle
+- [ ] Rapport professionnel et préparation de la soutenance
 
 ## 5. Utilisation de l'intelligence artificielle
 
