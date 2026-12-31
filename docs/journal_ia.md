@@ -56,6 +56,8 @@ dans la documentation méthodologique.
 | 31/12/2026 | P33 – Conception du rapport Power BI | Organisation du rapport en deux pages complémentaires, définition de la charte graphique et hiérarchisation des indicateurs. | Regroupement de l'ensemble des fonctionnalités sur une seule page écarté afin de préserver la lisibilité du rapport. |
 | 31/12/2026 | P34 – Construction du plan de relance | Synchronisation des paramètres, visualisation de la charge de travail par collaborateur et création d'une liste dynamique des comptes prioritaires. | Réaffectation automatique des comptes écartée afin de conserver la responsabilité des arbitrages au responsable du recouvrement. |
 | 31/12/2026 | P35 – Contrôle et validation du simulateur | Vérification de la cohérence des résultats entre Python, FastAPI et Power BI, tests des filtres, des scénarios et des performances. | Suppression de la page de contrôle écartée afin de faciliter la maintenance et les vérifications ultérieures. |
+| 31/12/2026 | P36 – Rédaction de la documentation technique | Assistance à la rédaction de la documentation à partir des fichiers du projet, présentation de l'architecture, des prérequis, de l'ordre d'exécution des traitements et des procédures de contrôle. | Description détaillée de chaque ligne de code écartée afin de privilégier la reproductibilité et la maintenance de la solution. |
+| 31/12/2026 | P37 – Rédaction de la documentation fonctionnelle | Assistance à la rédaction d'un guide utilisateur présentant les règles de gestion, l'utilisation du simulateur Power BI, l'interprétation des indicateurs et l'exploitation de la balance Excel. | Présentation des mécanismes techniques de calcul écartée du guide utilisateur afin de privilégier une approche opérationnelle adaptée aux utilisateurs métier. |
 
 ## 3. Prompts de référence
 
@@ -332,3 +334,23 @@ dans la documentation méthodologique.
 > résultats entre mon notebook Python, mon API REST et mon
 > rapport Power BI, notamment lorsque les paramètres de
 > simulation sont modifiés ?
+
+### P36 – Rédaction de la documentation technique
+
+> À partir de l'ensemble des fichiers de mon projet, peux-tu
+> m'aider à rédiger une documentation technique permettant
+> à une autre personne de préparer son environnement,
+> d'exécuter les traitements et d'actualiser les données
+> chaque mois ?
+> Je souhaite une documentation simple, fidèle au code
+> existant et suffisamment détaillée pour permettre la
+> reprise du projet.
+
+### P37 – Rédaction de la documentation fonctionnelle
+
+> Peux-tu m'aider à rédiger un guide destiné au responsable
+> du recouvrement et aux chargés de recouvrement ?
+> L'objectif est de leur permettre de comprendre les règles
+> de priorisation, de comparer différentes stratégies dans
+> Power BI et d'exploiter le plan de relance ainsi que la
+> balance Excel, sans nécessiter de connaissances techniques.

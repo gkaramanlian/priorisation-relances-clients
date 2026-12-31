@@ -31,8 +31,9 @@ La table Priorisation est issue du fichier
 `data/processed/balance_priorisee.xlsx`, généré par le notebook
 `07_priorisation_relances.ipynb`.
 
-Le portefeuille correspond à la situation arrêtée au
-1er décembre 2026.
+Le portefeuille étudié repose sur la balance comptable arrêtée
+au 30 novembre 2026, complétée par les informations relatives
+aux litiges disponibles au 1er décembre 2026 inclus.
 
 La sélection d'un mois de simulation modifie la capacité de
 traitement en fonction du nombre de jours ouvrés, sans modifier

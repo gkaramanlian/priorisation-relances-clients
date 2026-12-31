@@ -1,7 +1,26 @@
+# Manipulation et préparation des données
 pandas
 numpy
 openpyxl
+
+# Collecte de données
 requests
-sqlalchemy
-pymysql
+
+# Connexion à MySQL
+SQLAlchemy
+PyMySQL
+
+# Gestion des variables d'environnement
 python-dotenv
+
+# Visualisation des données
+matplotlib
+seaborn
+
+# API REST
+fastapi
+uvicorn
+
+# Environnement de développement
+jupyterlab
+notebook

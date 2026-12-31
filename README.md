@@ -131,8 +131,15 @@ structures de données issues d'extractions professionnelles.
 Pour des raisons de confidentialité, l'entreprise, son secteur
 d'activité et les données individuelles sont fictifs.
 
-Les fichiers de données et les variables d'environnement sont
-exclus du dépôt GitHub.
+Les fichiers sources, les exports intermédiaires et les fichiers
+de configuration contenant des informations sensibles sont exclus
+du dépôt GitHub.
+
+Les notebooks, les captures d'écran et le rapport Power BI
+présentent les résultats obtenus sur le portefeuille pédagogique.
+
+Les données intégrées aux livrables font l'objet d'une vérification
+préalable à leur diffusion.
 
 Les mesures de protection des données, de pseudonymisation
 et de gestion des habilitations sont présentées dans la fiche RGPD.
@@ -227,6 +234,8 @@ dans la [documentation de l'API REST](api/README.md).
 - [Documentation de l'API REST](api/README.md)
 - [Journal d'utilisation de l'intelligence artificielle](docs/journal_ia.md)
 - [Documentation du simulateur Power BI](dashboard/README.md)
+- [Documentation technique et procédure d'installation](docs/documentation_technique.md)
+- [Documentation fonctionnelle et guide utilisateur](docs/documentation_fonctionnelle.md)
 
 ## 4. L'avancement
 
@@ -256,7 +265,7 @@ dans la [documentation de l'API REST](api/README.md).
 - [x] Optimisation des performances des mesures DAX
 - [x] Tests fonctionnels et contrôle de cohérence des résultats
 - [x] Documentation du rapport Power BI
-- [ ] Finalisation de la documentation technique et fonctionnelle
+- [x] Finalisation de la documentation technique et fonctionnelle
 - [ ] Rapport professionnel et préparation de la soutenance
 
 ## 5. Utilisation de l'intelligence artificielle
