@@ -266,7 +266,8 @@ dans la [documentation de l'API REST](api/README.md).
 - [x] Tests fonctionnels et contrôle de cohérence des résultats
 - [x] Documentation du rapport Power BI
 - [x] Finalisation de la documentation technique et fonctionnelle
-- [ ] Rapport professionnel et préparation de la soutenance
+- [x] Rédaction du rapport professionnel
+- [ ] Préparation de la soutenance
 
 ## 5. Utilisation de l'intelligence artificielle
 

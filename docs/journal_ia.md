@@ -58,6 +58,8 @@ dans la documentation méthodologique.
 | 31/12/2026 | P35 – Contrôle et validation du simulateur | Vérification de la cohérence des résultats entre Python, FastAPI et Power BI, tests des filtres, des scénarios et des performances. | Suppression de la page de contrôle écartée afin de faciliter la maintenance et les vérifications ultérieures. |
 | 31/12/2026 | P36 – Rédaction de la documentation technique | Assistance à la rédaction de la documentation à partir des fichiers du projet, présentation de l'architecture, des prérequis, de l'ordre d'exécution des traitements et des procédures de contrôle. | Description détaillée de chaque ligne de code écartée afin de privilégier la reproductibilité et la maintenance de la solution. |
 | 31/12/2026 | P37 – Rédaction de la documentation fonctionnelle | Assistance à la rédaction d'un guide utilisateur présentant les règles de gestion, l'utilisation du simulateur Power BI, l'interprétation des indicateurs et l'exploitation de la balance Excel. | Présentation des mécanismes techniques de calcul écartée du guide utilisateur afin de privilégier une approche opérationnelle adaptée aux utilisateurs métier. |
+| 31/12/2026 | P38 – Contrôle de cohérence du projet | Assistance à la vérification de la cohérence entre les notebooks, les scripts, les documentations et les livrables. Recalcul des indicateurs de couverture et contrôle des dépendances Python. | Ajout de fonctionnalités supplémentaires écarté afin de préserver le périmètre initial du projet et de privilégier la fiabilité des traitements existants. |
+| 01/01/2027 | P39 – Relecture et amélioration du rapport professionnel | Échanges sur la structure du rapport, assistance rédactionnelle, correction des formulations et vérification de la cohérence des informations présentées avec les travaux réalisés. | Certaines formulations proposées ont été écartées ou reformulées afin de préserver la précision des explications métier et le style personnel de rédaction. |
 
 ## 3. Prompts de référence
 
@@ -354,3 +356,20 @@ dans la documentation méthodologique.
 > de priorisation, de comparer différentes stratégies dans
 > Power BI et d'exploiter le plan de relance ainsi que la
 > balance Excel, sans nécessiter de connaissances techniques.
+
+### P38 – Contrôle de cohérence du projet
+
+> Peux-tu effectuer un dernier contrôle de cohérence de
+> l'ensemble de mon projet à partir de la version actualisée
+> du dépôt ? Je souhaite notamment vérifier la concordance
+> des résultats entre les différents livrables, les dépendances
+> nécessaires à l'exécution des scripts et la cohérence
+> des documentations.
+
+### P39 – Relecture et amélioration du rapport professionnel
+
+> Peux-tu relire mon rapport professionnel et me proposer
+> des corrections de formulation, de clarté et de cohérence ?
+> Je souhaite également échanger sur la pertinence des
+> explications techniques et métier au regard des travaux
+> réalisés et des compétences évaluées.
